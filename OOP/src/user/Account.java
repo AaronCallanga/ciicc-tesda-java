@@ -6,7 +6,7 @@ import java.util.List;
 
 public class Account extends User {
     private double balance;
-    private String accountNumber;
+    private String accountNumber;       // Main ID
     private List<Transaction> transactionList;
 
     public Account(AccountBuilder builder) {
@@ -16,7 +16,31 @@ public class Account extends User {
         this.transactionList = builder.transactionList;
     }
 
-    public static class AccountBuilder extends User.UserBuilder{
+    public double getBalance() {
+        return balance;
+    }
+
+    public void setBalance(double balance) {
+        this.balance = balance;
+    }
+
+    public String getAccountNumber() {
+        return accountNumber;
+    }
+
+    public void setAccountNumber(String accountNumber) {
+        this.accountNumber = accountNumber;
+    }
+
+    public List<Transaction> getTransactionList() {
+        return transactionList;
+    }
+
+    public void setTransactionList(List<Transaction> transactionList) {
+        this.transactionList = transactionList;
+    }
+
+    public static class AccountBuilder extends User.UserBuilder<AccountBuilder> {
         private double balance;
         private String accountNumber;
         private List<Transaction> transactionList;
@@ -37,7 +61,13 @@ public class Account extends User {
         }
 
         @Override
-        public User build() {
+        protected AccountBuilder self() {
+            return this;
+        }
+
+        // Allowed to change the return type because Account is a subclass of User
+        @Override
+        public Account build() {
             return new Account(this);
         }
     }

@@ -1,6 +1,6 @@
 package user;
 
-public class User {
+public abstract class User {
     private String name;
     private int age;
     private Gender gender;
@@ -18,8 +18,61 @@ public class User {
         this.email = builder.email;
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
+    }
+
+    public Gender getGender() {
+        return gender;
+    }
+
+    public void setGender(Gender gender) {
+        this.gender = gender;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
     // Builder pattern, for learning purposes
-    public static class UserBuilder {
+    /*
+    It’s a self-referential generic — also called a recursive type bound.       T extends UserBuilder<T>
+    This is used when you want methods in a superclass to return the type of the subclass,
+    Makes all setter methods (setAge, setName, etc.) return the correct subclass type.
+     */
+    public static abstract class UserBuilder<T extends UserBuilder<T>> {
         private String name;
         private int age;
         private Gender gender;
@@ -28,38 +81,38 @@ public class User {
         private String phone;
         private String email;
 
-        public UserBuilder setName(String name) {
+        public T setName(String name) {
             this.name = name;
-            return this;
+            return self();
         }
 
-        public UserBuilder setAge(int age) {
+        public T setAge(int age) {
             this.age = age;
-            return this;
+            return self();
         }
 
-        public UserBuilder setGender(Gender gender) {
+        public T setGender(Gender gender) {
             this.gender = gender;
-            return this;
+            return self();
         }
 
-        public UserBuilder setAddress(String address) {
+        public T setAddress(String address) {
             this.address = address;
-            return this;
+            return self();
         }
 
-        public UserBuilder setPhone(String phone) {
+        public T setPhone(String phone) {
             this.phone = phone;
-            return this;
+            return self();
         }
 
-        public UserBuilder setEmail(String email) {
+        public T setEmail(String email) {
             this.email = email;
-            return this;
+            return self();
         }
 
-        public User build() {
-            return new User(this);
-        }
+        protected abstract T self();
+
+        public abstract User build();
     }
 }

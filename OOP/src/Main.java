@@ -1,7 +1,11 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import transaction.Transaction;
+import user.Account;
+
 public class Main {
     public static void main(String[] args) {
+        Account account = new Account.AccountBuilder()
+                .setAge(1)
+                .build();
 
     }
 }
