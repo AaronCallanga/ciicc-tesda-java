@@ -9,20 +9,36 @@ public class Account extends User {
     private String accountNumber;
     private List<Transaction> transactionList;
 
-
-    public double getBalance() {
-        return balance;
+    public Account(AccountBuilder builder) {
+        super(builder);
+        this.balance = builder.balance;
+        this.accountNumber = builder.accountNumber;
+        this.transactionList = builder.transactionList;
     }
 
-    public void setBalance(double balance) {
-        this.balance = balance;
-    }
+    public static class AccountBuilder extends User.UserBuilder{
+        private double balance;
+        private String accountNumber;
+        private List<Transaction> transactionList;
 
-    public String getAccountNumber() {
-        return accountNumber;
-    }
+        public AccountBuilder setBalance(double balance) {
+            this.balance = balance;
+            return this;
+        }
 
-    public void setAccountNumber(String accountNumber) {
-        this.accountNumber = accountNumber;
+        public AccountBuilder setAccountNumber(String accountNumber) {
+            this.accountNumber = accountNumber;
+            return this;
+        }
+
+        public AccountBuilder setTransactionList(List<Transaction> transactionList) {
+            this.transactionList = transactionList;
+            return this;
+        }
+
+        @Override
+        public User build() {
+            return new Account(this);
+        }
     }
 }
