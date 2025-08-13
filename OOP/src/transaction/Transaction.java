@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 
 public class Transaction {
 
-    private Long transactionId;
+    private String transactionId;
     private String accountNumber;
     private TransactionType transactionType;
     private double amount;
@@ -18,11 +18,11 @@ public class Transaction {
         this.transactionDate = transactionBuilder.transactionDate;
     }
 
-    public Long getTransactionId() {
+    public String getTransactionId() {
         return transactionId;
     }
 
-    public void setTransactionId(Long transactionId) {
+    public void setTransactionId(String transactionId) {
         this.transactionId = transactionId;
     }
 
@@ -59,13 +59,13 @@ public class Transaction {
     }
 
     public static class TransactionBuilder {
-        private Long transactionId;
+        private String transactionId;
         private String accountNumber;
         private TransactionType transactionType;
         private double amount;
         private LocalDateTime transactionDate;
 
-        public TransactionBuilder setTransactionId(Long transactionId) {
+        public TransactionBuilder setTransactionId(String transactionId) {
             this.transactionId = transactionId;
             return this;
         }
