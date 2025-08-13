@@ -8,8 +8,16 @@ import java.util.List;
 import java.util.Optional;
 
 public class AccountRepositoryImpl implements AccountRepository {
+    private static AccountRepository accountRepository;
+    private List<Account> accounts = new ArrayList<>();
 
-    private List<Account> accounts = new ArrayList<Account>();
+    // For Singleton pattern
+    public static AccountRepository getInstance() {
+        if (accountRepository == null) {
+            accountRepository = new AccountRepositoryImpl();
+        }
+        return accountRepository;
+    }
 
     @Override
     public Account add(Account account) {
@@ -26,7 +34,7 @@ public class AccountRepositoryImpl implements AccountRepository {
 
     @Override
     public void deleteById(String accountNumber) {
-        accounts.removeIf(account -> account.getAccountNumber().equals(accountNumber));
+        accounts.removeIf(account -> account.getAccountNumber().equals(accountNumber)); // try throws exception if account does not exist
     }
 
     @Override
@@ -35,18 +43,15 @@ public class AccountRepositoryImpl implements AccountRepository {
     }
 
     @Override
-    public Account update(Account updatedAccount) {
+    public Account update(String accountNumber, Account updatedAccount) {
         Account toUpdate = accounts.stream()
-                                   .filter(account -> account.getAccountNumber().equals(updatedAccount.getAccountNumber()))
+                                   .filter(account -> account.getAccountNumber().equals(accountNumber))
                                    .findFirst()
                                    .orElseThrow(() -> new RuntimeException("Account not found"));
 
-        toUpdate.setName(updatedAccount.getName());
-        toUpdate.setAge(updatedAccount.getAge());
-        toUpdate.setGender(updatedAccount.getGender());
-        toUpdate.setAddress(updatedAccount.getAddress());
-        toUpdate.setPhone(updatedAccount.getPhone());
-        toUpdate.setEmail(updatedAccount.getEmail());
+        int index = accounts.indexOf(toUpdate);
+
+        accounts.set(index, updatedAccount);
 
         return toUpdate;
     }

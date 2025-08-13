@@ -7,8 +7,15 @@ import java.util.List;
 import java.util.Optional;
 
 public class TransactionRepositoryImpl implements TransactionRepository {
+    private static TransactionRepository transactionRepository;
+    List<Transaction> transactionList = new ArrayList<>();
 
-    List<Transaction> transactionList = new ArrayList<Transaction>();
+    public static TransactionRepository getInstance() {
+        if (transactionRepository == null) {
+            transactionRepository = new TransactionRepositoryImpl();
+        }
+        return transactionRepository;
+    }
 
     @Override
     public Transaction add(Transaction transaction) {

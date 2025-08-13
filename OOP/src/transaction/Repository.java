@@ -12,4 +12,5 @@ public interface Repository<T> {
     Optional<T> getById(String id);
     void deleteById (String id);
     List<T> findAll();
+
 }

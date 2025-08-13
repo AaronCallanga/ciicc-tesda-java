@@ -7,5 +7,5 @@ import java.util.List;
 import java.util.Optional;
 
 public interface AccountRepository extends Repository<Account> {
-    Account update(Account account);
+    Account update(String accountNumber, Account updatedAccount);
 }
