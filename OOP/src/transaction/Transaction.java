@@ -90,3 +90,5 @@ public class Transaction {
         }
     }
 }
+
+// override toString, and use it in Display static method util
