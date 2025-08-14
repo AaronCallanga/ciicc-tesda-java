@@ -5,9 +5,11 @@ import transaction.Transaction;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 public class TransactionRepositoryImpl implements TransactionRepository {
     private static TransactionRepository transactionRepository;
+    private int id = 1;
     List<Transaction> transactionList = new ArrayList<>();
 
     public static TransactionRepository getInstance() {
@@ -38,5 +40,19 @@ public class TransactionRepositoryImpl implements TransactionRepository {
     @Override
     public List<Transaction> findAll() {
         return transactionList;
+    }
+
+    @Override
+    public int getId() {
+        int currentId = id;
+        id++;
+        return currentId;
+    }
+
+    @Override
+    public List<Transaction> findByAccountNumber(String accountNumber) {
+        return transactionList.stream()
+                .filter(transaction -> transaction.getAccountNumber().equals(accountNumber))
+                .collect(Collectors.toList());
     }
 }

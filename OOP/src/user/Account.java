@@ -16,6 +16,19 @@ public class Account extends User {
         this.transactionList = builder.transactionList;
     }
 
+    @Override
+    public String toString() {
+        return "Account Number: " + getAccountNumber() +
+                "\nName: " + getName() +
+                "\nAge: " + getAge() +
+                "\nGender: " + getGender() +
+                "\nAddress: " + getAddress() +
+                "\nPhone: " + getPhone() +
+                "\nEmail: " + getEmail() +
+                "\nBalance: " + getBalance() +
+                "\n------------------------------";
+    }
+
     public double getBalance() {
         return balance;
     }

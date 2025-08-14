@@ -3,7 +3,7 @@ package user;
 public abstract class User {
     private String name;
     private int age;
-    private Gender gender;
+    private String gender;
     private String address;
 
     private String phone;
@@ -34,11 +34,11 @@ public abstract class User {
         this.age = age;
     }
 
-    public Gender getGender() {
+    public String getGender() {
         return gender;
     }
 
-    public void setGender(Gender gender) {
+    public void setGender(String gender) {
         this.gender = gender;
     }
 
@@ -75,7 +75,7 @@ public abstract class User {
     public static abstract class UserBuilder<T extends UserBuilder<T>> {
         private String name;
         private int age;
-        private Gender gender;
+        private String gender;
         private String address;
 
         private String phone;
@@ -91,7 +91,7 @@ public abstract class User {
             return self();
         }
 
-        public T setGender(Gender gender) {
+        public T setGender(String gender) {
             this.gender = gender;
             return self();
         }

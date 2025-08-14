@@ -1,6 +1,7 @@
 package transaction;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class Transaction {
 
@@ -16,6 +17,17 @@ public class Transaction {
         this.transactionType = transactionBuilder.transactionType;
         this.amount = transactionBuilder.amount;
         this.transactionDate = transactionBuilder.transactionDate;
+    }
+
+    @Override
+    public String toString() {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        return "Transaction ID: " + transactionId +
+                "\nAccount Number: " + accountNumber +
+                "\nTransaction Type: " + transactionType +
+                "\nAmount: " + amount +
+                "\nTransaction Date: " + transactionDate.format(formatter) +
+                "\n--------------------------------------------";
     }
 
     public String getTransactionId() {

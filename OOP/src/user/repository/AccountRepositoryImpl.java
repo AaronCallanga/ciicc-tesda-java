@@ -1,7 +1,6 @@
 package user.repository;
 
 import user.Account;
-import user.Gender;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -9,7 +8,8 @@ import java.util.Optional;
 
 public class AccountRepositoryImpl implements AccountRepository {
     private static AccountRepository accountRepository;
-    private List<Account> accounts = new ArrayList<>();
+    private List<Account> accountList = new ArrayList<>();
+    private int id = 1;
 
     // For Singleton pattern
     public static AccountRepository getInstance() {
@@ -21,38 +21,45 @@ public class AccountRepositoryImpl implements AccountRepository {
 
     @Override
     public Account add(Account account) {
-        accounts.add(account);
+        accountList.add(account);
         return account;
     }
 
     @Override
     public Optional<Account> getById(String accountNumber) {
-        return accounts.stream()
+        return accountList.stream()
                        .filter(account -> account.getAccountNumber().equals(accountNumber))
                        .findFirst();
     }
 
     @Override
     public void deleteById(String accountNumber) {
-        accounts.removeIf(account -> account.getAccountNumber().equals(accountNumber)); // try throws exception if account does not exist
+        accountList.removeIf(account -> account.getAccountNumber().equals(accountNumber)); // try throws exception if account does not exist
     }
 
     @Override
     public List<Account> findAll() {
-        return accounts;
+        return accountList;
     }
 
     @Override
     public Account update(String accountNumber, Account updatedAccount) {
-        Account toUpdate = accounts.stream()
+        Account toUpdate = accountList.stream()
                                    .filter(account -> account.getAccountNumber().equals(accountNumber))
                                    .findFirst()
                                    .orElseThrow(() -> new RuntimeException("Account not found"));
 
-        int index = accounts.indexOf(toUpdate);
+        int index = accountList.indexOf(toUpdate);
 
-        accounts.set(index, updatedAccount);
+        accountList.set(index, updatedAccount);
 
-        return toUpdate;
+        return updatedAccount;
+    }
+
+    @Override
+    public int getId() {      //maybe transfer it to Repositroy
+        int currentId = id;
+        id++;
+        return currentId;
     }
 }

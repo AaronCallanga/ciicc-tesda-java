@@ -1,6 +1,6 @@
 package user.repository;
 
-import Repository;
+import base.Repository;
 import user.Account;
 
 public interface AccountRepository extends Repository<Account> {
